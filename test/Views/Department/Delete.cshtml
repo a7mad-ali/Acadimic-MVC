@@ -1,0 +1,79 @@
+﻿@model Department
+@{
+    ViewData["Title"] = "Delete Department";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4"
+                     style="background: linear-gradient(90deg, #dc3545, #ff6b6b);">
+                    <h3 class="mb-0 fw-bold">Confirm Deletion</h3>
+                </div>
+
+                <div class="card-body bg-light p-4 rounded-bottom-4 text-center">
+                    <form method="post" asp-action="Delete" asp-controller="Department">
+                        <input type="hidden" asp-for="DepId" />
+
+                        <p class="fs-5 mb-4">
+                            Are you sure you want to delete
+                            <strong class="text-danger">@Model.DepName</strong>?
+                        </p>
+
+                        <div class="alert alert-warning border-0 rounded-3">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            This action cannot be undone.
+                        </div>
+
+                        <div class="mt-4 d-flex justify-content-center gap-3">
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-trash"></i> Confirm Delete
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f3f6f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+    .alert-warning {
+        background-color: #fff3cd;
+        color: #856404;
+        font-weight: 500;
+    }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 500;
+    }
+
+    .btn-danger {
+        background: linear-gradient(90deg, #dc3545, #ff6b6b);
+        border: none;
+    }
+
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+</style>

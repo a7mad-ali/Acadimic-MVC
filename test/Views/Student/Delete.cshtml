@@ -1,0 +1,75 @@
+﻿@model Student
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4"
+                     style="background: linear-gradient(90deg, #dc3545, #bb2d3b);">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Confirm Delete
+                    </h3>
+                </div>
+
+                <div class="card-body bg-light text-center p-4 rounded-bottom-4">
+                    <form method="post" asp-action="Delete" asp-controller="Student">
+                        <input type="hidden" asp-for="id" />
+
+                        <p class="fs-5 mb-4">
+                            Are you sure you want to delete
+                            <strong class="text-danger">@Model.name</strong>?
+                        </p>
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-trash"></i> Yes, Delete
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-danger {
+        background: linear-gradient(90deg, #dc3545, #bb2d3b);
+        border: none;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+
+    .btn-outline-secondary {
+        border-radius: 10px;
+    }
+
+    p strong {
+        font-size: 1.1rem;
+    }
+</style>

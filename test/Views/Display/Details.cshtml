@@ -1,0 +1,73 @@
+﻿@model DeptStudent
+@{
+    Layout = null;
+}
+@{
+    Student student = new Student() { id = 1, name = "ahmed", age = 25 };
+    int x = 10;
+    List<string> students = ["ahmed","ali","abdullah"];
+    List<Student> std = new List<Student>()
+    {
+       // new Student(){ id = 1, name = "ahmed", age = 25 },
+       // new Student(){ id = 2, name = "ali", age = 55 },
+       // new Student(){ id = 3, name = "abdullah", age = 88 },
+       // new Student(){ id = 4, name = "waed", age = 24 },
+    };
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+
+</head>
+<body>
+    <h1>@ViewData["name"]</h1>
+    <h1>@ViewData["x"]</h1>
+    <h1 class="alert-danger border-danger">@Model.dept1</h1>
+    <table class="table table-bordered table">
+    <thead>
+        <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>age</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+            @if(Model.std1==null||Model.std1.Count==0)
+            {
+                <tr >
+                    <td colspan="3">there is no data exist</td>
+                </tr>
+            }
+            else
+            {
+                foreach(var i in Model.std1)
+                {
+                    <tr>
+                        <td >@i.id</td>
+                        <td>@i.name</td>
+                        <td>@i.age</td>
+                    </tr>
+                }
+
+                
+            }
+
+
+    </tbody>
+   </table>
+    <h1>X = @x</h1>
+    <h1 class="alert-danger border " >@student</h1>
+    <ul>
+    <li>
+        
+    </li>
+</ul>
+</body>
+</html>

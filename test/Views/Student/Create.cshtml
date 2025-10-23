@@ -1,0 +1,98 @@
+﻿@using test.Models.ViewModels
+@model CreateStudentVM
+@{
+    ViewData["Title"] = "Add Student";
+    SelectList deptSelect = new SelectList(Model.departments, "DepId", "DepName", "Select Department");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4"
+                     style="background: linear-gradient(90deg, #0d6efd, #007bff);">
+                    <h3 class="mb-0 fw-bold">Add New Student</h3>
+                </div>
+
+                <div class="card-body bg-light p-4 rounded-bottom-4">
+                    <form asp-action="Create" asp-controller="Student" method="post" novalidate>
+                        <div class="mb-3">
+                            <label asp-for="Student.name" class="form-label fw-semibold">Student Name</label>
+                            <input asp-for="Student.name" class="form-control rounded-3 shadow-sm" placeholder="Enter student name" />
+                            <span asp-validation-for="Student.name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Student.age" class="form-label fw-semibold">Age</label>
+                            <input asp-for="Student.age" class="form-control rounded-3 shadow-sm" placeholder="Enter age" />
+                            <span asp-validation-for="Student.age" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Student.DepId" class="form-label fw-semibold">Department</label>
+                            <select asp-for="Student.DepId" asp-items="deptSelect" class="form-select rounded-3 shadow-sm">
+                                <option value="">-- Select Department --</option>
+                            </select>
+                            <span asp-validation-for="Student.DepId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                                <i class="bi bi-plus-circle"></i> Add Student
+                            </button>
+                            <a asp-action="Index" asp-controller="Student" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left"></i> Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f3f6f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .form-control, .form-select {
+        border: 1px solid #ced4da;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 6px rgba(13, 110, 253, 0.3);
+        }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #0d6efd, #007bff);
+        border: none;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+    .btn-outline-secondary {
+        border-radius: 10px;
+    }
+
+    h3 {
+        letter-spacing: 0.5px;
+    }
+</style>

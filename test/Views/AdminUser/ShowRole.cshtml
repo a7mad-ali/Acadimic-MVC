@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+@{
+    ViewData["Title"] = "ShowRole";
+}
+
+<h1>ShowRole</h1>
+
+<ul>
+    @foreach (var role in Model)
+    {
+        <li>@role.Name</li>
+    }
+
+</ul>

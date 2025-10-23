@@ -1,0 +1,85 @@
+﻿@model Department
+@{
+    ViewData["Title"] = "Add Department";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0"><i class="bi bi-building"></i> Add Department</h3>
+                </div>
+                <div class="card-body bg-light p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="DepId" class="form-label fw-semibold">Department ID</label>
+                            <input asp-for="DepId" class="form-control rounded-3 shadow-sm" placeholder="Enter Department ID" />
+                            <span asp-validation-for="DepId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DepName" class="form-label fw-semibold">Department Name</label>
+                            <input asp-for="DepName" class="form-control rounded-3 shadow-sm" placeholder="Enter Department Name" />
+                            <span asp-validation-for="DepName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="capacity" class="form-label fw-semibold">Capacity</label>
+                            <input asp-for="capacity" class="form-control rounded-3 shadow-sm" placeholder="Enter Capacity" />
+                            <span asp-validation-for="capacity" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary rounded-3 shadow-sm fw-semibold">
+                                <i class="bi bi-check-circle"></i> Add Department
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center bg-white">
+                    <a asp-action="Index" class="text-decoration-none fw-semibold">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f0f4f8;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+    .form-control {
+        border: 1px solid #ced4da;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+    button.btn-primary {
+        transition: all 0.3s ease;
+    }
+
+        button.btn-primary:hover {
+            background-color: #0b5ed7;
+            transform: scale(1.03);
+        }
+</style>

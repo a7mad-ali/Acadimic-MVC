@@ -1,0 +1,118 @@
+﻿@model DepartmentCourseVM
+@{
+    ViewData["Title"] = "Edit Department Courses";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-white text-center rounded-top-4"
+             style="background: linear-gradient(90deg, #0d6efd, #0a58ca);">
+            <h3 class="fw-bold mb-0"><i class="bi bi-journal-code"></i> Edit Courses for @Model.Department.DepName</h3>
+        </div>
+
+        <div class="card-body bg-light rounded-bottom-4 p-4">
+            <form action="/Department/EditCourse" method="post">
+                <input type="hidden" name="DepId" value="@Model.Department.DepId" />
+
+                <div class="row">
+                    <!-- Courses in Department -->
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-header bg-danger text-white fw-semibold text-center">
+                                Courses in @Model.Department.DepName
+                            </div>
+                            <div class="card-body">
+                                <select class="form-select form-select-lg" multiple name="CoursesToRemove" size="8">
+                                    @if (Model.CoursesInDepartment != null && Model.CoursesInDepartment.Any())
+                                    {
+                                        @foreach (var item in Model.CoursesInDepartment)
+                                        {
+                                            <option value="@item.CourseId">@item.CourseName</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No courses assigned</option>
+                                    }
+                                </select>
+                                <small class="text-muted d-block mt-2">Hold <b>Ctrl</b> (or Cmd ⌘) to select multiple courses.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Courses not in Department -->
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-header bg-success text-white fw-semibold text-center">
+                                Courses Not in @Model.Department.DepName
+                            </div>
+                            <div class="card-body">
+                                <select class="form-select form-select-lg" multiple name="CoursesToAdd" size="8">
+                                    @if (Model.CoursesNotInDepartment != null && Model.CoursesNotInDepartment.Any())
+                                    {
+                                        @foreach (var item in Model.CoursesNotInDepartment)
+                                        {
+                                            <option value="@item.CourseId">@item.CourseName</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>All courses already assigned</option>
+                                    }
+                                </select>
+                                <small class="text-muted d-block mt-2">Hold <b>Ctrl</b> (or Cmd ⌘) to select multiple courses.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit button -->
+                <div class="text-center mt-4">
+                    <button type="submit" name="update" value="update" class="btn btn-primary px-5 py-2 rounded-3 shadow-sm">
+                        <i class="bi bi-save"></i> Update
+                    </button>
+                    <a asp-action="Index" asp-controller="Department" class="btn btn-secondary px-4 py-2 ms-2 rounded-3 shadow-sm">
+                        <i class="bi bi-arrow-left-circle"></i> Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    select.form-select {
+        border-radius: 12px;
+        border: 1px solid #dee2e6;
+        transition: 0.3s;
+    }
+
+        select.form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+        }
+
+    button.btn-primary:hover {
+        background-color: #0a58ca;
+    }
+
+    .card-header {
+        border-top-left-radius: 12px !important;
+        border-top-right-radius: 12px !important;
+    }
+</style>
